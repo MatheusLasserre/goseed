@@ -299,8 +299,8 @@ func (v *ValuesGenerator) GenerateNumericTypes(field schemas.TableFields, index 
 	}
 
 	for _, v := range supportedNumericTypes {
-		strSlice := strings.Split(v.name, "(")
-		if strings.ToLower(strSlice[0]) == field.Type {
+		strSlice := strings.Split(field.Type, "(")
+		if strings.ToLower(strSlice[0]) == v.name {
 			multiplier := int64(1)
 			if rand.Int63n(10) > 5 && v.minLength < 0 {
 				multiplier = -1
